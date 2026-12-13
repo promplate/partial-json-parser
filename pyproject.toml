@@ -31,7 +31,7 @@ dev = ["hypothesis", "tqdm", "pytest"]
 [tool.pdm.scripts]
 test-performance = { call = "tests.test_performance:main" }
 test-hypotheses = { call = "tests.test_hypotheses:main" }
-test-examples = "pytest tests/test_examples.py"
+test-examples = "pytest tests/test_examples.py tests/test_playground.py"
 test = { composite = ["test-examples", "test-hypotheses", "test-performance"] }
 format = { composite = ["isort ./{args}", "black ./{args}"] }
 playground = { call = "partial_json_parser.playground:main" }

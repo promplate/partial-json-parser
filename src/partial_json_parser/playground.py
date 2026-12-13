@@ -23,7 +23,7 @@ def main():
 
             console.print(" " * 3, rich_text)
 
-        except KeyboardInterrupt:
+        except (EOFError, KeyboardInterrupt):
             return
         except Exception as err:
             console.print(f"{err.__class__.__name__}:", style="bold red", highlight=False, end=" ")
