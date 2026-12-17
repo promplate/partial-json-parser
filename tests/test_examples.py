@@ -234,3 +234,8 @@ def test_partial_string_keeps_spaces_after_valid_escapes(text, expected, use_fas
 def test_numeric_whitespace_keeps_partial_restrictions(number, container, allow, expected, use_fast_fix):
     text = container.format(text=number + " \t\n")
     assert parse_json(text, allow, use_fast_fix=use_fast_fix) == expected
+
+
+def test_leading_whitespace_in_slow_fix():
+    assert parse_json('  "abc', use_fast_fix=False) == "abc"
+    assert parse_json('  ["abc ', use_fast_fix=False) == ["abc "]

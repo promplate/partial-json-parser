@@ -18,11 +18,13 @@ def fix(json_string: str, allow_partial: Union[Allow, int] = ALL):
 def _fix(json_string: str, allow: Allow, is_top_level=False):
     try:
         # Trailing whitespace can belong to an unfinished string.
-        result = complete_any(json_string.lstrip(), allow, is_top_level)
+        stripped = json_string.lstrip()
+        result = complete_any(stripped, allow, is_top_level)
         if result is False:
             raise PartialJSON
 
         index, completion = result
+        index += len(json_string) - len(stripped)
         return json_string[:index], ("" if completion is True else completion)
 
     except (AssertionError, IndexError) as err:
